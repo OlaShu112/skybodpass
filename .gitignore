@@ -1,0 +1,58 @@
+.DS_Store
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.zip
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Laravel dependencies
+vendor/
+
+# Laravel storage
+**/storage/logs/*
+**/storage/app/private/*
+**/storage/app/public/*
+**/storage/framework/cache/data/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/public/storage
+
+# Security keys
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+
+# Database files and backups
+*.sql
+*.sqlite
+*.sqlite3
+*.bak
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.cache

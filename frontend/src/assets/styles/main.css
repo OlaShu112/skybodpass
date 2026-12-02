@@ -1,0 +1,2774 @@
+/*
+|--------------------------------------------------------------------------
+| SKYBOD CARE PASS
+|--------------------------------------------------------------------------
+|
+| Main Public Website Stylesheet
+|
+| Project: Skybod Care Pass
+| Organisation: Skybod Healthcare Ltd
+| Frontend: Vue.js 3
+| Backend: Laravel
+|
+| This stylesheet provides the shared visual foundation for
+| the public website and its reusable Vue components.
+|
+|--------------------------------------------------------------------------
+*/
+
+
+/*
+|--------------------------------------------------------------------------
+| Design System Imports
+|--------------------------------------------------------------------------
+*/
+
+@import './variables.css';
+@import './typography.css';
+
+
+/*
+|--------------------------------------------------------------------------
+| Public Website Base
+|--------------------------------------------------------------------------
+*/
+
+.public-layout {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--color-white);
+    color: var(--color-text);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+
+    isolation: isolate;
+}
+
+.public-layout,
+.public-layout *,
+.public-layout *::before,
+.public-layout *::after {
+    box-sizing: border-box;
+}
+
+.public-layout .public-main {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.public-layout .public-home {
+    width: 100%;
+    min-width: 0;
+}
+
+.public-layout section {
+    position: relative;
+}
+
+.public-layout [id] {
+    scroll-margin-top: calc(
+        var(--header-height) + 24px
+    );
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Media Reset
+|--------------------------------------------------------------------------
+*/
+
+.public-layout img,
+.public-layout picture,
+.public-layout video,
+.public-layout canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.public-layout img {
+    height: auto;
+}
+
+.public-layout svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.public-layout figure {
+    margin: 0;
+}
+
+.public-layout iframe {
+    max-width: 100%;
+    border: 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| List Reset
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .list-reset {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Containers
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .container {
+    width: 100%;
+    max-width: var(--container-width);
+
+    padding-right: var(--container-padding);
+    padding-left: var(--container-padding);
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.public-layout .container-wide {
+    width: 100%;
+    max-width: var(--container-wide);
+
+    padding-right: var(--container-padding);
+    padding-left: var(--container-padding);
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.public-layout .container-narrow {
+    width: 100%;
+    max-width: var(--container-narrow);
+
+    padding-right: var(--container-padding);
+    padding-left: var(--container-padding);
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.public-layout .container-fluid {
+    width: 100%;
+
+    padding-right: var(--container-padding);
+    padding-left: var(--container-padding);
+}
+
+.public-layout .full-width {
+    width: 100%;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Section Layouts
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .section {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+}
+
+.public-layout .section-small {
+    padding-top: var(--section-padding-small);
+    padding-bottom: var(--section-padding-small);
+}
+
+.public-layout .section-white {
+    background: var(--color-white);
+}
+
+.public-layout .section-light {
+    background: var(--color-background);
+}
+
+.public-layout .section-muted {
+    background: var(--color-background-alt);
+}
+
+.public-layout .section-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.public-layout .section-navy {
+    background: var(--color-navy);
+    color: var(--color-white);
+}
+
+.public-layout .section-gradient {
+    background: var(--gradient-background);
+}
+
+.public-layout .section-primary-gradient {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+}
+
+.public-layout .section-divider {
+    width: 100%;
+    height: 1px;
+
+    border: 0;
+    margin: 0;
+
+    background: var(--color-border);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Grid System
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .grid {
+    display: grid;
+    min-width: 0;
+
+    gap: var(--space-6);
+}
+
+.public-layout .grid > * {
+    min-width: 0;
+}
+
+.public-layout .grid-1 {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.public-layout .grid-2 {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+.public-layout .grid-3 {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.public-layout .grid-4 {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.public-layout .grid-5 {
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+}
+
+.public-layout .grid-6 {
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+}
+
+.public-layout .grid-auto {
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 260px), 1fr)
+        );
+}
+
+.public-layout .grid-align-center {
+    align-items: center;
+}
+
+.public-layout .grid-align-start {
+    align-items: start;
+}
+
+.public-layout .grid-align-stretch {
+    align-items: stretch;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Split Content Layout
+|--------------------------------------------------------------------------
+|
+| Used for the Care Passport, Provider, Recruitment Partner
+| and Franchise sections.
+|
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .split-layout {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: clamp(
+        2rem,
+        5vw,
+        5rem
+    );
+}
+
+.public-layout .split-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-6);
+}
+
+.public-layout .split-media {
+    position: relative;
+    min-width: 0;
+}
+
+.public-layout .split-layout--reverse .split-media {
+    order: 2;
+}
+
+.public-layout .split-layout--reverse .split-content {
+    order: 1;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Flexbox Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .flex {
+    display: flex;
+}
+
+.public-layout .inline-flex {
+    display: inline-flex;
+}
+
+.public-layout .flex-row {
+    flex-direction: row;
+}
+
+.public-layout .flex-column {
+    flex-direction: column;
+}
+
+.public-layout .flex-wrap {
+    flex-wrap: wrap;
+}
+
+.public-layout .flex-nowrap {
+    flex-wrap: nowrap;
+}
+
+.public-layout .flex-grow {
+    flex: 1;
+}
+
+.public-layout .flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+.public-layout .items-start {
+    align-items: flex-start;
+}
+
+.public-layout .items-center {
+    align-items: center;
+}
+
+.public-layout .items-end {
+    align-items: flex-end;
+}
+
+.public-layout .items-stretch {
+    align-items: stretch;
+}
+
+.public-layout .justify-start {
+    justify-content: flex-start;
+}
+
+.public-layout .justify-center {
+    justify-content: center;
+}
+
+.public-layout .justify-end {
+    justify-content: flex-end;
+}
+
+.public-layout .justify-between {
+    justify-content: space-between;
+}
+
+.public-layout .justify-around {
+    justify-content: space-around;
+}
+
+.public-layout .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Gap Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .gap-1 {
+    gap: var(--space-1);
+}
+
+.public-layout .gap-2 {
+    gap: var(--space-2);
+}
+
+.public-layout .gap-3 {
+    gap: var(--space-3);
+}
+
+.public-layout .gap-4 {
+    gap: var(--space-4);
+}
+
+.public-layout .gap-5 {
+    gap: var(--space-5);
+}
+
+.public-layout .gap-6 {
+    gap: var(--space-6);
+}
+
+.public-layout .gap-8 {
+    gap: var(--space-8);
+}
+
+.public-layout .gap-10 {
+    gap: var(--space-10);
+}
+
+.public-layout .gap-12 {
+    gap: var(--space-12);
+}
+
+.public-layout .gap-16 {
+    gap: var(--space-16);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Primary Button Foundation
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: var(--button-height-md);
+
+    padding: 12px var(--button-padding-x);
+
+    border: 1px solid transparent;
+    border-radius: var(--button-radius);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--button-font-weight);
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-normal),
+        border-color var(--transition-normal),
+        color var(--transition-normal),
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.public-layout .btn:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(-2px);
+}
+
+.public-layout .btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(0);
+}
+
+.public-layout .btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Primary Blue Button
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+
+    color: var(--color-white);
+}
+
+.public-layout .btn-primary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+
+    color: var(--color-white);
+
+    box-shadow: var(--shadow-primary);
+}
+
+.public-layout .btn-primary:active {
+    background: var(--color-primary-active);
+    border-color: var(--color-primary-active);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Secondary Light Blue Button
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-secondary {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+
+    color: var(--color-navy);
+}
+
+.public-layout .btn-secondary:hover {
+    background: var(--color-secondary-hover);
+    border-color: var(--color-secondary-hover);
+
+    color: var(--color-navy);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Outline Button
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-outline {
+    background: transparent;
+    border-color: var(--color-primary);
+
+    color: var(--color-primary);
+}
+
+.public-layout .btn-outline:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+
+    color: var(--color-white);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| White Outline Button
+|--------------------------------------------------------------------------
+|
+| Used over hero banner photographs and dark backgrounds.
+|
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-outline-white {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.85);
+
+    color: var(--color-white);
+
+    backdrop-filter: blur(4px);
+}
+
+.public-layout .btn-outline-white:hover {
+    background: var(--color-white);
+    border-color: var(--color-white);
+
+    color: var(--color-navy);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| White Button
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-white {
+    background: var(--color-white);
+    border-color: var(--color-white);
+
+    color: var(--color-primary);
+}
+
+.public-layout .btn-white:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+
+    color: var(--color-primary-dark);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Navy Button
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-navy {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+
+    color: var(--color-white);
+}
+
+.public-layout .btn-navy:hover {
+    background: var(--color-navy-light);
+    border-color: var(--color-navy-light);
+
+    color: var(--color-white);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Ghost Button
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+
+    color: var(--color-primary);
+}
+
+.public-layout .btn-ghost:hover {
+    background: var(--color-primary-light);
+
+    color: var(--color-primary-dark);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Button Sizes
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn-sm {
+    min-height: var(--button-height-sm);
+
+    padding: 8px 16px;
+
+    font-size: 0.8125rem;
+}
+
+.public-layout .btn-md {
+    min-height: var(--button-height-md);
+
+    padding: 12px 24px;
+}
+
+.public-layout .btn-lg {
+    min-height: var(--button-height-lg);
+
+    padding: 14px 28px;
+
+    font-size: 0.9375rem;
+}
+
+.public-layout .btn-xl {
+    min-height: var(--button-height-xl);
+
+    padding: 16px 32px;
+
+    font-size: 1rem;
+}
+
+.public-layout .btn-block {
+    width: 100%;
+}
+
+.public-layout .btn-rounded {
+    border-radius: var(--radius-full);
+}
+
+.public-layout .btn-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Disabled and Loading Buttons
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .btn:disabled,
+.public-layout .btn[aria-disabled="true"] {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+    transform: none;
+}
+
+.public-layout .btn[aria-disabled="true"] {
+    pointer-events: none;
+}
+
+.public-layout .btn-loading {
+    pointer-events: none;
+}
+
+.public-layout .btn-loading::before {
+    content: '';
+
+    width: 18px;
+    height: 18px;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+
+    animation: skybod-spin 0.8s linear infinite;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Icon Buttons
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background: var(--color-white);
+    color: var(--color-primary);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-normal),
+        border-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.public-layout .icon-button:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+
+    color: var(--color-white);
+}
+
+.public-layout .icon-button--round {
+    border-radius: var(--radius-full);
+}
+
+.public-layout .icon-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Card Foundation
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--color-card);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        border-color var(--transition-smooth);
+}
+
+.public-layout .card-body {
+    flex: 1;
+
+    padding: var(--space-6);
+}
+
+.public-layout .card-header {
+    padding: var(--space-6);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.public-layout .card-footer {
+    padding: var(--space-6);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.public-layout .card-hover:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--color-primary-light);
+
+    box-shadow: var(--shadow-card-hover);
+}
+
+.public-layout .card-flat {
+    box-shadow: none;
+}
+
+.public-layout .card-bordered {
+    border: 1px solid var(--color-border);
+}
+
+.public-layout .card-elevated {
+    box-shadow: var(--shadow-lg);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Professional Image Containers
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .image-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-xl);
+
+    background: var(--color-primary-light);
+}
+
+.public-layout .image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 700ms ease;
+}
+
+.public-layout .image-wrapper--zoom:hover img {
+    transform: scale(1.05);
+}
+
+.public-layout .image-landscape {
+    aspect-ratio: 16 / 9;
+}
+
+.public-layout .image-standard {
+    aspect-ratio: 4 / 3;
+}
+
+.public-layout .image-portrait {
+    aspect-ratio: 3 / 4;
+}
+
+.public-layout .image-square {
+    aspect-ratio: 1 / 1;
+}
+
+.public-layout .image-cover {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.public-layout .image-contain {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.public-layout .image-position-center {
+    object-position: center;
+}
+
+.public-layout .image-position-top {
+    object-position: center top;
+}
+
+.public-layout .image-position-right {
+    object-position: right center;
+}
+
+.public-layout .image-rounded {
+    border-radius: var(--radius-xl);
+}
+
+.public-layout .image-shadow {
+    box-shadow: var(--shadow-lg);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hero Banner Foundation
+|--------------------------------------------------------------------------
+|
+| The actual slider behaviour will be implemented in HeroSlider.vue.
+| These classes provide the shared presentation layer.
+|
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .hero-section {
+    position: relative;
+
+    width: 100%;
+
+    background: var(--color-navy);
+
+    overflow: hidden;
+}
+
+.public-layout .hero-slide {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    min-height: max(
+        var(--hero-height),
+        var(--hero-min-height)
+    );
+
+    padding-top: 80px;
+    padding-bottom: 100px;
+
+    isolation: isolate;
+}
+
+.public-layout .hero-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -2;
+}
+
+.public-layout .hero-background img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.public-layout .hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: var(--gradient-hero-overlay);
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+.public-layout .hero-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    max-width: var(--hero-content-width);
+
+    gap: var(--space-6);
+
+    color: var(--color-white);
+}
+
+.public-layout .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 8px;
+}
+
+.public-layout .hero-eyebrow-wrapper {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.public-layout .hero-eyebrow-line {
+    display: inline-block;
+
+    width: 36px;
+    height: 2px;
+
+    background: var(--color-secondary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hero Slider Navigation
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .hero-controls {
+    position: absolute;
+
+    right: var(--container-padding);
+    bottom: 36px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    z-index: 10;
+}
+
+.public-layout .hero-control-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius-full);
+
+    background: rgba(15, 23, 42, 0.3);
+    color: var(--color-white);
+
+    backdrop-filter: blur(6px);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.public-layout .hero-control-button:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.public-layout .hero-pagination {
+    position: absolute;
+
+    bottom: 48px;
+    left: var(--container-padding);
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    z-index: 10;
+}
+
+.public-layout .hero-pagination-button {
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.public-layout .hero-pagination-button::after {
+    content: '';
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: var(--radius-full);
+
+    background: rgba(255, 255, 255, 0.65);
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        width var(--transition-normal),
+        background-color var(--transition-normal);
+}
+
+.public-layout .hero-pagination-button--active::after {
+    width: 30px;
+
+    background: var(--color-secondary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Healthcare Solutions Grid
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .solutions-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: var(--solution-card-gap);
+}
+
+.public-layout .solution-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--solution-card-radius);
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        border-color var(--transition-smooth);
+}
+
+.public-layout .solution-card:hover {
+    transform: translateY(
+        var(--solution-card-hover-offset)
+    );
+
+    border-color: var(--color-primary-light);
+
+    box-shadow: var(--shadow-card-hover);
+}
+
+.public-layout .solution-card-image {
+    position: relative;
+
+    width: 100%;
+    height: var(--solution-card-image-height);
+
+    overflow: hidden;
+
+    background: var(--color-primary-light);
+}
+
+.public-layout .solution-card-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 700ms ease;
+}
+
+.public-layout .solution-card:hover .solution-card-image img {
+    transform: scale(1.06);
+}
+
+.public-layout .solution-card-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: var(--solution-card-padding);
+
+    gap: 16px;
+}
+
+.public-layout .solution-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.public-layout .solution-card-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.public-layout .solution-card-description {
+    flex: 1;
+}
+
+.public-layout .solution-card-footer {
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.public-layout .solution-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 44px;
+
+    gap: 12px;
+}
+
+.public-layout .solution-card-link svg {
+    width: 18px;
+    height: 18px;
+
+    transition: transform var(--transition-normal);
+}
+
+.public-layout .solution-card-link:hover svg {
+    transform: translateX(5px);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Feature Icons
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.public-layout .feature-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.public-layout .feature-icon--large {
+    width: 72px;
+    height: 72px;
+
+    border-radius: var(--radius-xl);
+}
+
+.public-layout .feature-icon--large svg {
+    width: 34px;
+    height: 34px;
+}
+
+.public-layout .feature-icon--round {
+    border-radius: var(--radius-full);
+}
+
+.public-layout .feature-icon--secondary {
+    background: var(--color-secondary-light);
+    color: var(--color-secondary-dark);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Feature Lists
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .feature-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.public-layout .feature-list-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.public-layout .feature-list-icon {
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    margin-top: 2px;
+
+    color: var(--color-primary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Compliance and Status Badges
+|--------------------------------------------------------------------------
+|
+| Emerald is reserved exclusively for success and compliance.
+|
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    gap: 6px;
+
+    padding: 6px 12px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.public-layout .status-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
+.public-layout .status-badge--success,
+.public-layout .status-badge--compliant {
+    background: var(--color-success-background);
+    border-color: var(--color-success-light);
+
+    color: var(--color-success-dark);
+}
+
+.public-layout .status-badge--pending,
+.public-layout .status-badge--warning {
+    background: var(--color-warning-background);
+    border-color: var(--color-warning-light);
+
+    color: var(--color-warning-dark);
+}
+
+.public-layout .status-badge--danger,
+.public-layout .status-badge--expired {
+    background: var(--color-danger-background);
+    border-color: var(--color-danger-light);
+
+    color: var(--color-danger-dark);
+}
+
+.public-layout .status-badge--info,
+.public-layout .status-badge--review {
+    background: var(--color-info-background);
+    border-color: var(--color-info-light);
+
+    color: var(--color-info-dark);
+}
+
+.public-layout .status-badge--neutral {
+    background: var(--color-neutral-100);
+    border-color: var(--color-neutral-200);
+
+    color: var(--color-neutral-600);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Form Layout
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .form {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-6);
+}
+
+.public-layout .form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.public-layout .form-row {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--space-6);
+}
+
+.public-layout .form-required {
+    color: var(--color-danger);
+}
+
+.public-layout .form-control {
+    display: block;
+
+    width: 100%;
+    min-height: var(--input-height);
+
+    padding: 12px var(--input-padding-x);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+
+    background: var(--input-background);
+    color: var(--input-text);
+
+    font-family: var(--font-primary);
+    font-size: 0.9375rem;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.public-layout .form-control:hover:not(:disabled) {
+    border-color: var(--color-neutral-400);
+}
+
+.public-layout .form-control:focus {
+    outline: none;
+
+    border-color: var(--input-border-focus);
+
+    box-shadow: var(--shadow-focus);
+}
+
+.public-layout .form-control::placeholder {
+    color: var(--input-placeholder);
+}
+
+.public-layout .form-control:disabled {
+    background: var(--input-disabled-background);
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+}
+
+.public-layout .form-control[readonly] {
+    background: var(--color-surface-muted);
+}
+
+.public-layout textarea.form-control {
+    min-height: 140px;
+
+    resize: vertical;
+}
+
+.public-layout select.form-control {
+    cursor: pointer;
+}
+
+.public-layout .form-control--error,
+.public-layout .form-control[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.public-layout .form-control--error:focus,
+.public-layout .form-control[aria-invalid="true"]:focus {
+    box-shadow:
+        0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Checkbox and Radio Controls
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .form-check {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    min-height: 44px;
+}
+
+.public-layout .form-check input[type="checkbox"],
+.public-layout .form-check input[type="radio"] {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 3px 0 0;
+
+    accent-color: var(--color-primary);
+
+    cursor: pointer;
+}
+
+.public-layout .form-check label {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.7;
+
+    cursor: pointer;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Alerts
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .alert {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+.public-layout .alert svg {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+}
+
+.public-layout .alert-success {
+    background: var(--color-success-background);
+    border-color: var(--color-success-light);
+
+    color: var(--color-success-dark);
+}
+
+.public-layout .alert-warning {
+    background: var(--color-warning-background);
+    border-color: var(--color-warning-light);
+
+    color: var(--color-warning-dark);
+}
+
+.public-layout .alert-danger {
+    background: var(--color-danger-background);
+    border-color: var(--color-danger-light);
+
+    color: var(--color-danger-dark);
+}
+
+.public-layout .alert-info {
+    background: var(--color-info-background);
+    border-color: var(--color-info-light);
+
+    color: var(--color-info-dark);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Tables
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .table-responsive {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.public-layout .table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: var(--table-background);
+
+    font-size: 0.875rem;
+}
+
+.public-layout .table th,
+.public-layout .table td {
+    padding: var(--table-cell-padding);
+
+    border-bottom: 1px solid var(--table-border);
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+.public-layout .table th {
+    background: var(--table-header-background);
+    color: var(--table-header-text);
+
+    font-weight: 600;
+}
+
+.public-layout .table tbody tr:hover {
+    background: var(--table-row-hover);
+}
+
+.public-layout .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Background Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .bg-white {
+    background: var(--color-white);
+}
+
+.public-layout .bg-light {
+    background: var(--color-background);
+}
+
+.public-layout .bg-muted {
+    background: var(--color-surface-muted);
+}
+
+.public-layout .bg-primary {
+    background: var(--color-primary);
+}
+
+.public-layout .bg-secondary {
+    background: var(--color-secondary);
+}
+
+.public-layout .bg-navy {
+    background: var(--color-navy);
+}
+
+.public-layout .bg-gradient-primary {
+    background: var(--gradient-primary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Border Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .border {
+    border: 1px solid var(--color-border);
+}
+
+.public-layout .border-top {
+    border-top: 1px solid var(--color-border);
+}
+
+.public-layout .border-bottom {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.public-layout .border-none {
+    border: 0;
+}
+
+.public-layout .rounded-sm {
+    border-radius: var(--radius-sm);
+}
+
+.public-layout .rounded-md {
+    border-radius: var(--radius-md);
+}
+
+.public-layout .rounded-lg {
+    border-radius: var(--radius-lg);
+}
+
+.public-layout .rounded-xl {
+    border-radius: var(--radius-xl);
+}
+
+.public-layout .rounded-2xl {
+    border-radius: var(--radius-2xl);
+}
+
+.public-layout .rounded-full {
+    border-radius: var(--radius-full);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Shadow Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .shadow-none {
+    box-shadow: none;
+}
+
+.public-layout .shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.public-layout .shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.public-layout .shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+.public-layout .shadow-xl {
+    box-shadow: var(--shadow-xl);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Margin Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .m-0 {
+    margin: 0;
+}
+
+.public-layout .mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.public-layout .mt-auto {
+    margin-top: auto;
+}
+
+.public-layout .mt-2 {
+    margin-top: var(--space-2);
+}
+
+.public-layout .mt-4 {
+    margin-top: var(--space-4);
+}
+
+.public-layout .mt-6 {
+    margin-top: var(--space-6);
+}
+
+.public-layout .mt-8 {
+    margin-top: var(--space-8);
+}
+
+.public-layout .mt-12 {
+    margin-top: var(--space-12);
+}
+
+.public-layout .mb-0 {
+    margin-bottom: 0;
+}
+
+.public-layout .mb-2 {
+    margin-bottom: var(--space-2);
+}
+
+.public-layout .mb-4 {
+    margin-bottom: var(--space-4);
+}
+
+.public-layout .mb-6 {
+    margin-bottom: var(--space-6);
+}
+
+.public-layout .mb-8 {
+    margin-bottom: var(--space-8);
+}
+
+.public-layout .mb-12 {
+    margin-bottom: var(--space-12);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Padding Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .p-0 {
+    padding: 0;
+}
+
+.public-layout .p-2 {
+    padding: var(--space-2);
+}
+
+.public-layout .p-4 {
+    padding: var(--space-4);
+}
+
+.public-layout .p-6 {
+    padding: var(--space-6);
+}
+
+.public-layout .p-8 {
+    padding: var(--space-8);
+}
+
+.public-layout .p-12 {
+    padding: var(--space-12);
+}
+
+.public-layout .py-4 {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+.public-layout .py-8 {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+}
+
+.public-layout .py-12 {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+}
+
+.public-layout .px-4 {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+}
+
+.public-layout .px-6 {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Position and Display Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .relative {
+    position: relative;
+}
+
+.public-layout .absolute {
+    position: absolute;
+}
+
+.public-layout .sticky {
+    position: sticky;
+}
+
+.public-layout .block {
+    display: block;
+}
+
+.public-layout .inline-block {
+    display: inline-block;
+}
+
+.public-layout .hidden {
+    display: none;
+}
+
+.public-layout .overflow-hidden {
+    overflow: hidden;
+}
+
+.public-layout .overflow-auto {
+    overflow: auto;
+}
+
+.public-layout .w-full {
+    width: 100%;
+}
+
+.public-layout .h-full {
+    height: 100%;
+}
+
+.public-layout .min-w-0 {
+    min-width: 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Loading Skeleton
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .skeleton {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-neutral-200);
+}
+
+.public-layout .skeleton::after {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    transform: translateX(-100%);
+
+    animation: skybod-shimmer 1.6s infinite;
+}
+
+.public-layout .skeleton-text {
+    width: 100%;
+    height: 16px;
+}
+
+.public-layout .skeleton-heading {
+    width: 70%;
+    height: 28px;
+}
+
+.public-layout .skeleton-image {
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Loading Spinner
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .spinner {
+    display: inline-block;
+
+    width: 32px;
+    height: 32px;
+
+    border: 3px solid var(--color-primary-light);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+
+    animation: skybod-spin 0.8s linear infinite;
+}
+
+.public-layout .spinner-sm {
+    width: 20px;
+    height: 20px;
+
+    border-width: 2px;
+}
+
+.public-layout .spinner-lg {
+    width: 48px;
+    height: 48px;
+
+    border-width: 4px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Empty State
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    padding: 64px 24px;
+
+    text-align: center;
+}
+
+.public-layout .empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: var(--radius-full);
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.public-layout .empty-state-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Animations
+|--------------------------------------------------------------------------
+*/
+
+@keyframes skybod-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes skybod-shimmer {
+
+    100% {
+        transform: translateX(100%);
+    }
+
+}
+
+@keyframes skybod-fade-in {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes skybod-fade-up {
+
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes skybod-slide-in-left {
+
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes skybod-slide-in-right {
+
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+.public-layout .animate-fade-in {
+    animation: skybod-fade-in 600ms ease both;
+}
+
+.public-layout .animate-fade-up {
+    animation: skybod-fade-up 700ms ease both;
+}
+
+.public-layout .animate-slide-left {
+    animation: skybod-slide-in-left 700ms ease both;
+}
+
+.public-layout .animate-slide-right {
+    animation: skybod-slide-in-right 700ms ease both;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Vue Transition Classes
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .fade-enter-active,
+.public-layout .fade-leave-active {
+    transition: opacity 250ms ease;
+}
+
+.public-layout .fade-enter-from,
+.public-layout .fade-leave-to {
+    opacity: 0;
+}
+
+.public-layout .slide-up-enter-active,
+.public-layout .slide-up-leave-active {
+    transition:
+        opacity 300ms ease,
+        transform 300ms ease;
+}
+
+.public-layout .slide-up-enter-from,
+.public-layout .slide-up-leave-to {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Accessibility and Keyboard Navigation
+|--------------------------------------------------------------------------
+*/
+
+.public-layout :where(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [tabindex]
+):focus-visible {
+    outline:
+        var(--focus-ring-width)
+        solid
+        var(--focus-ring-color);
+
+    outline-offset: var(--focus-ring-offset);
+}
+
+.public-layout .hero-section :focus-visible,
+.public-layout .section-navy :focus-visible,
+.public-layout .section-primary :focus-visible,
+.public-layout .section-primary-gradient :focus-visible {
+    outline-color: var(--color-white);
+}
+
+.public-layout .skip-link {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    z-index: var(--z-loading);
+
+    padding: 14px 24px;
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-primary);
+    color: var(--color-white);
+
+    font-weight: 600;
+
+    transform: translateY(-200%);
+}
+
+.public-layout .skip-link:focus {
+    transform: translateY(0);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Desktop Visibility Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .desktop-only {
+    display: initial;
+}
+
+.public-layout .mobile-only {
+    display: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Large Desktop
+|--------------------------------------------------------------------------
+*/
+
+@media (min-width: 1440px) {
+
+    .public-layout .hero-slide {
+        min-height: max(
+            760px,
+            var(--hero-height)
+        );
+    }
+
+    .public-layout .hero-content {
+        max-width: 780px;
+    }
+
+    .public-layout .solutions-grid {
+        gap: 28px;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Small Desktop and Tablet Landscape
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1199px) {
+
+    .public-layout .grid-5,
+    .public-layout .grid-6 {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .public-layout .solutions-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .public-layout .solution-card-image {
+        height: 260px;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Tablet
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1024px) {
+
+    .public-layout .grid-4 {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .public-layout .split-layout {
+        gap: 36px;
+    }
+
+    .public-layout .hero-content {
+        max-width: 650px;
+    }
+
+    .public-layout .hero-slide {
+        padding-top: 70px;
+        padding-bottom: 100px;
+    }
+
+    .public-layout .hero-controls {
+        bottom: 24px;
+    }
+
+    .public-layout .hero-pagination {
+        bottom: 24px;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Devices
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 767px) {
+
+    .public-layout .grid-2,
+    .public-layout .grid-3,
+    .public-layout .grid-4,
+    .public-layout .grid-5,
+    .public-layout .grid-6 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .public-layout .grid {
+        gap: 20px;
+    }
+
+    .public-layout .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 32px;
+    }
+
+    .public-layout .split-layout--reverse .split-media {
+        order: 0;
+    }
+
+    .public-layout .split-layout--reverse .split-content {
+        order: 0;
+    }
+
+    .public-layout .split-content {
+        gap: 20px;
+    }
+
+    .public-layout .solutions-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+    }
+
+    .public-layout .solution-card-image {
+        height: var(--solution-card-image-height);
+    }
+
+    .public-layout .solution-card-content {
+        padding: 24px;
+    }
+
+    .public-layout .hero-slide {
+        align-items: flex-end;
+
+        min-height: max(
+            var(--hero-height),
+            var(--hero-min-height)
+        );
+
+        padding-top: 80px;
+        padding-bottom: 120px;
+    }
+
+    .public-layout .hero-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(15, 23, 42, 0.15) 0%,
+            rgba(15, 23, 42, 0.65) 40%,
+            rgba(15, 23, 42, 0.96) 100%
+        );
+    }
+
+    .public-layout .hero-background img {
+        object-position: 65% center;
+    }
+
+    .public-layout .hero-content {
+        max-width: 100%;
+
+        gap: 20px;
+    }
+
+    .public-layout .hero-actions {
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+    }
+
+    .public-layout .hero-actions .btn {
+        width: 100%;
+    }
+
+    .public-layout .hero-controls {
+        right: 20px;
+        bottom: 24px;
+
+        gap: 8px;
+    }
+
+    .public-layout .hero-control-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .public-layout .hero-pagination {
+        left: 12px;
+        bottom: 24px;
+
+        gap: 0;
+    }
+
+    .public-layout .hero-pagination-button {
+        width: 32px;
+    }
+
+    .public-layout .hero-pagination-button--active::after {
+        width: 24px;
+    }
+
+    .public-layout .form-row {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .public-layout .form-control {
+        font-size: 16px;
+    }
+
+    .public-layout .btn-group {
+        align-items: stretch;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .public-layout .btn-group .btn {
+        width: 100%;
+    }
+
+    .public-layout .card-body,
+    .public-layout .card-header,
+    .public-layout .card-footer {
+        padding: 20px;
+    }
+
+    .public-layout .desktop-only {
+        display: none;
+    }
+
+    .public-layout .mobile-only {
+        display: initial;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Small Mobile Devices
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 374px) {
+
+    .public-layout .hero-slide {
+        padding-top: 64px;
+        padding-bottom: 110px;
+    }
+
+    .public-layout .hero-content {
+        gap: 16px;
+    }
+
+    .public-layout .hero-pagination-button {
+        width: 28px;
+    }
+
+    .public-layout .hero-controls {
+        right: 12px;
+
+        gap: 4px;
+    }
+
+    .public-layout .solution-card-content {
+        padding: 20px;
+    }
+
+    .public-layout .btn-lg,
+    .public-layout .btn-xl {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Touch Devices
+|--------------------------------------------------------------------------
+*/
+
+@media (hover: none) {
+
+    .public-layout .card-hover:hover,
+    .public-layout .solution-card:hover,
+    .public-layout .btn:hover {
+        transform: none;
+    }
+
+    .public-layout .solution-card:hover .solution-card-image img,
+    .public-layout .image-wrapper--zoom:hover img {
+        transform: none;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Reduced Motion Accessibility
+|--------------------------------------------------------------------------
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .public-layout *,
+    .public-layout *::before,
+    .public-layout *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    .public-layout .card-hover:hover,
+    .public-layout .solution-card:hover,
+    .public-layout .btn:hover,
+    .public-layout .solution-card-link:hover svg {
+        transform: none;
+    }
+
+    .public-layout .solution-card:hover .solution-card-image img,
+    .public-layout .image-wrapper--zoom:hover img {
+        transform: none;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Print Styles
+|--------------------------------------------------------------------------
+*/
+
+@media print {
+
+    .public-layout {
+        background: #FFFFFF;
+        color: #000000;
+    }
+
+    .public-layout .public-topbar,
+    .public-layout .public-header,
+    .public-layout .public-footer,
+    .public-layout .hero-controls,
+    .public-layout .hero-pagination,
+    .public-layout .cookie-consent,
+    .public-layout .whatsapp-support,
+    .public-layout .btn {
+        display: none !important;
+    }
+
+    .public-layout .section {
+        padding: 24px 0;
+    }
+
+    .public-layout .container,
+    .public-layout .container-wide,
+    .public-layout .container-narrow {
+        max-width: 100%;
+
+        padding: 0;
+    }
+
+    .public-layout .card,
+    .public-layout .solution-card {
+        box-shadow: none;
+
+        break-inside: avoid;
+    }
+
+    .public-layout .hero-slide {
+        min-height: auto;
+
+        padding: 24px 0;
+    }
+
+    .public-layout .hero-background,
+    .public-layout .hero-overlay {
+        display: none;
+    }
+
+    .public-layout .hero-title,
+    .public-layout .hero-description,
+    .public-layout .hero-eyebrow {
+        color: #000000;
+
+        text-shadow: none;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| End of Skybod Care Pass Main Stylesheet
+|--------------------------------------------------------------------------
+*/

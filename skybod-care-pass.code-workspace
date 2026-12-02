@@ -1,0 +1,9 @@
+{
+  "folders": [
+    { "name": "root", "path": "." },
+    { "name": "api (Laravel)", "path": "api" },
+    { "name": "frontend (Vue 3)", "path": "frontend" },
+    { "name": "docs", "path": "docs" },
+    { "name": "infrastructure", "path": "infrastructure" }
+  ]
+}

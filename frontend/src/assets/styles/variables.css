@@ -1,0 +1,506 @@
+/*
+|--------------------------------------------------------------------------
+| SKYBOD CARE PASS
+|--------------------------------------------------------------------------
+| Global Typography System
+|--------------------------------------------------------------------------
+*/
+
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+
+/*
+|--------------------------------------------------------------------------
+| Base Typography
+|--------------------------------------------------------------------------
+*/
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    color: var(--color-text);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Headings
+|--------------------------------------------------------------------------
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+    color: var(--color-heading);
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+h5 {
+    font-size: 1.125rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Paragraphs
+|--------------------------------------------------------------------------
+*/
+
+p {
+    margin: 0;
+    line-height: var(--line-height-relaxed);
+}
+
+strong,
+b {
+    font-weight: var(--font-weight-semibold);
+}
+
+small {
+    font-size: var(--font-size-sm);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Links
+|--------------------------------------------------------------------------
+*/
+
+a {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-link-hover);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Form Typography
+|--------------------------------------------------------------------------
+*/
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+button {
+    font-weight: var(--font-weight-semibold);
+}
+
+label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Public Website Hero Typography
+|--------------------------------------------------------------------------
+*/
+
+.hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+.hero-title {
+    font-size: var(--font-size-hero);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    color: var(--color-white);
+}
+
+.hero-description {
+    max-width: 640px;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.8;
+    color: #E2E8F0;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Public Website Section Typography
+|--------------------------------------------------------------------------
+*/
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.section-title {
+    font-size: var(--font-size-section-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--color-navy);
+}
+
+.section-description {
+    max-width: 760px;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.section-heading--center {
+    align-items: center;
+    text-align: center;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Solution Card Typography
+|--------------------------------------------------------------------------
+*/
+
+.solution-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--color-navy);
+}
+
+.solution-card-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+}
+
+.solution-card-link {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Branding Typography
+|--------------------------------------------------------------------------
+*/
+
+.brand-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--color-primary);
+}
+
+.brand-tagline {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-navy);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Typography
+|--------------------------------------------------------------------------
+*/
+
+.dashboard-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    color: var(--color-navy);
+}
+
+.dashboard-description {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary);
+}
+
+.metric-value--success {
+    color: var(--color-success-dark);
+}
+
+.metric-value--warning {
+    color: var(--color-warning-dark);
+}
+
+.metric-value--danger {
+    color: var(--color-danger);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Typography Utilities
+|--------------------------------------------------------------------------
+*/
+
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.text-base {
+    font-size: var(--font-size-base);
+}
+
+.text-lg {
+    font-size: var(--font-size-lg);
+}
+
+.text-xl {
+    font-size: var(--font-size-xl);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-secondary {
+    color: var(--color-secondary);
+}
+
+.text-navy {
+    color: var(--color-navy);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.text-success {
+    color: var(--color-success-dark);
+}
+
+.text-warning {
+    color: var(--color-warning-dark);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.font-light {
+    font-weight: 300;
+}
+
+.font-normal {
+    font-weight: 400;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.font-extrabold {
+    font-weight: 800;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Accessibility
+|--------------------------------------------------------------------------
+*/
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Tablet Typography
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1024px) {
+
+    .hero-title {
+        font-size: clamp(2.75rem, 5vw, 3.75rem);
+    }
+
+    .hero-description {
+        font-size: 1.0625rem;
+    }
+
+    .section-heading {
+        margin-bottom: 36px;
+    }
+
+}
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Typography
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 767px) {
+
+    .hero-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+    }
+
+    .hero-title {
+        font-size: clamp(2.25rem, 8vw, 3.25rem);
+        line-height: 1.15;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .section-title {
+        font-size: clamp(1.875rem, 6vw, 2.5rem);
+    }
+
+    .section-description {
+        font-size: 1rem;
+    }
+
+    .section-heading {
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .brand-name {
+        font-size: 1.5rem;
+    }
+
+    .brand-tagline {
+        font-size: 0.625rem;
+    }
+
+    .metric-value {
+        font-size: 1.75rem;
+    }
+
+}

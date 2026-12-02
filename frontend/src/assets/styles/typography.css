@@ -1,0 +1,1454 @@
+/*
+|--------------------------------------------------------------------------
+| SKYBOD CARE PASS
+|--------------------------------------------------------------------------
+|
+| Global Typography System
+|
+| Project: Skybod Care Pass
+| Organisation: Skybod Healthcare Ltd
+|
+| This stylesheet defines typography, font weights, headings,
+| text utilities and responsive typography for the platform.
+|
+|--------------------------------------------------------------------------
+*/
+
+
+/*
+|--------------------------------------------------------------------------
+| Local Font Imports
+|--------------------------------------------------------------------------
+*/
+
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+
+
+/*
+|--------------------------------------------------------------------------
+| Base Typography
+|--------------------------------------------------------------------------
+*/
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    color: var(--color-text);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Public Website Headings
+|--------------------------------------------------------------------------
+*/
+
+.public-layout h1,
+.public-layout h2,
+.public-layout h3,
+.public-layout h4,
+.public-layout h5,
+.public-layout h6 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+
+    color: var(--color-heading);
+
+    overflow-wrap: break-word;
+}
+
+.public-layout h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.public-layout h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+}
+
+.public-layout h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.public-layout h4 {
+    font-size: 1.25rem;
+}
+
+.public-layout h5 {
+    font-size: 1.125rem;
+}
+
+.public-layout h6 {
+    font-size: 1rem;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Paragraphs
+|--------------------------------------------------------------------------
+*/
+
+.public-layout p {
+    margin: 0;
+    line-height: var(--line-height-relaxed);
+    overflow-wrap: break-word;
+}
+
+.public-layout strong,
+.public-layout b {
+    font-weight: var(--font-weight-semibold);
+}
+
+.public-layout small {
+    font-size: var(--font-size-sm);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Links
+|--------------------------------------------------------------------------
+*/
+
+.public-layout a {
+    color: var(--color-link);
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.public-layout a:hover {
+    color: var(--color-link-hover);
+}
+
+.public-layout a:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Form Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout button,
+.public-layout input,
+.public-layout textarea,
+.public-layout select {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.public-layout button {
+    font-weight: var(--font-weight-semibold);
+}
+
+.public-layout label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.public-layout input::placeholder,
+.public-layout textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.public-layout .form-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    color: var(--color-navy);
+}
+
+.public-layout .form-description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.public-layout .form-error {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-danger-dark);
+}
+
+.public-layout .form-success {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-success-dark);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .brand-name {
+    font-family: var(--font-primary);
+
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+
+    letter-spacing: -0.035em;
+
+    color: var(--color-primary);
+}
+
+.public-layout .brand-tagline {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+
+    color: var(--color-navy);
+}
+
+.public-layout .brand-description {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Public Top Bar Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .topbar-text {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--color-white);
+}
+
+.public-layout .topbar-link {
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    color: var(--color-white);
+}
+
+.public-layout .topbar-link:hover {
+    color: var(--color-secondary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Navigation Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .nav-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: var(--color-navy);
+
+    transition: color var(--transition-fast);
+}
+
+.public-layout .nav-link:hover,
+.public-layout .nav-link--active,
+.public-layout .nav-link.router-link-exact-active {
+    color: var(--color-primary);
+}
+
+.public-layout .dropdown-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-navy);
+}
+
+.public-layout .dropdown-description {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--color-text-muted);
+}
+
+.public-layout .mobile-nav-link {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+
+    color: var(--color-navy);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hero Slider Typography
+|--------------------------------------------------------------------------
+|
+| The hero text will appear directly over the rotating healthcare
+| background photographs.
+|
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .hero-eyebrow {
+    display: inline-block;
+
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.6;
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    color: var(--color-secondary);
+}
+
+.public-layout .hero-title {
+    max-width: 850px;
+
+    font-size: var(--font-size-hero);
+    font-weight: 800;
+    line-height: 1.08;
+
+    letter-spacing: -0.045em;
+
+    color: var(--color-white);
+
+    text-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.public-layout .hero-title-accent {
+    color: var(--color-secondary);
+}
+
+.public-layout .hero-description {
+    max-width: 640px;
+
+    font-size: clamp(
+        1.0625rem,
+        1.5vw,
+        1.25rem
+    );
+
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: #E2E8F0;
+}
+
+.public-layout .hero-caption {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: #CBD5E1;
+}
+
+.public-layout .hero-button-text {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.public-layout .hero-slide-number {
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--color-white);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Section Heading Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .section-heading {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-bottom: 48px;
+}
+
+.public-layout .section-heading--center {
+    align-items: center;
+    text-align: center;
+}
+
+.public-layout .section-heading--left {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.public-layout .section-eyebrow {
+    display: inline-block;
+
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: var(--color-primary);
+}
+
+.public-layout .section-title {
+    font-size: var(--font-size-section-heading);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: -0.035em;
+
+    color: var(--color-navy);
+}
+
+.public-layout .section-title-accent {
+    color: var(--color-primary);
+}
+
+.public-layout .section-description {
+    max-width: 760px;
+
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--color-text-muted);
+}
+
+.public-layout .section-subtitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-navy);
+}
+
+.public-layout .section-heading--light .section-eyebrow {
+    color: var(--color-secondary);
+}
+
+.public-layout .section-heading--light .section-title {
+    color: var(--color-white);
+}
+
+.public-layout .section-heading--light .section-description {
+    color: #E2E8F0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Trust Indicators
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .trust-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-navy);
+}
+
+.public-layout .trust-description {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--color-text-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Healthcare Solution Cards
+|--------------------------------------------------------------------------
+|
+| Carers and Healthcare Workers
+| Care Providers
+| Recruitment Partners
+| Franchise and Business
+|
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .solution-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    letter-spacing: -0.02em;
+
+    color: var(--color-navy);
+}
+
+.public-layout .solution-card-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--color-text-muted);
+}
+
+.public-layout .solution-card-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-primary);
+}
+
+.public-layout .solution-card-link:hover {
+    color: var(--color-primary-dark);
+}
+
+.public-layout .solution-card-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--color-primary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Digital Care Passport
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .passport-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: var(--color-navy);
+}
+
+.public-layout .passport-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--color-text-muted);
+}
+
+.public-layout .passport-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    color: var(--color-text-secondary);
+}
+
+.public-layout .passport-value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+
+    color: var(--color-navy);
+}
+
+.public-layout .passport-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.public-layout .passport-status--compliant {
+    color: var(--color-success-dark);
+}
+
+.public-layout .passport-status--pending {
+    color: var(--color-warning-dark);
+}
+
+.public-layout .passport-status--expired {
+    color: var(--color-danger-dark);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Feature and Benefits Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .feature-title,
+.public-layout .benefit-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--color-navy);
+}
+
+.public-layout .feature-description,
+.public-layout .benefit-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--color-text-muted);
+}
+
+.public-layout .feature-list-text {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.7;
+
+    color: var(--color-text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| How It Works
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .step-number {
+    font-size: 0.8125rem;
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    color: var(--color-primary);
+}
+
+.public-layout .step-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: var(--color-navy);
+}
+
+.public-layout .step-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--color-text-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Statistics and Performance Indicators
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .statistic-value {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+
+    color: var(--color-primary);
+}
+
+.public-layout .statistic-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.6;
+
+    color: var(--color-text-secondary);
+}
+
+.public-layout .statistic-description {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--color-text-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Testimonials
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .testimonial-quote {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.9;
+
+    color: var(--color-text-secondary);
+}
+
+.public-layout .testimonial-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+
+    color: var(--color-navy);
+}
+
+.public-layout .testimonial-role {
+    font-size: 0.8125rem;
+    font-weight: 400;
+
+    color: var(--color-text-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Frequently Asked Questions
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .faq-question {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-navy);
+}
+
+.public-layout .faq-answer {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.9;
+
+    color: var(--color-text-secondary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Call To Action
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .cta-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: #E0F2FE;
+}
+
+.public-layout .cta-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -0.035em;
+
+    color: var(--color-white);
+}
+
+.public-layout .cta-description {
+    max-width: 720px;
+
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: #E2E8F0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Footer Typography
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .footer-heading {
+    margin-bottom: 20px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-white);
+}
+
+.public-layout .footer-description {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.9;
+
+    color: #CBD5E1;
+}
+
+.public-layout .footer-link {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: #CBD5E1;
+
+    transition: color var(--transition-fast);
+}
+
+.public-layout .footer-link:hover {
+    color: var(--color-secondary);
+}
+
+.public-layout .footer-contact {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: #CBD5E1;
+}
+
+.public-layout .footer-copyright {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: #94A3B8;
+}
+
+.public-layout .footer-legal-link {
+    font-size: 0.8125rem;
+    font-weight: 400;
+
+    color: #CBD5E1;
+}
+
+.public-layout .footer-legal-link:hover {
+    color: var(--color-secondary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Typography
+|--------------------------------------------------------------------------
+|
+| Optional typography classes for authenticated workspaces.
+| These classes only affect elements that explicitly use them.
+|
+|--------------------------------------------------------------------------
+*/
+
+.dashboard-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: -0.025em;
+
+    color: var(--color-navy);
+}
+
+.dashboard-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: var(--color-text-muted);
+}
+
+.dashboard-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--color-navy);
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    color: var(--color-text-muted);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+
+    color: var(--color-primary);
+}
+
+.metric-value--success {
+    color: var(--color-success-dark);
+}
+
+.metric-value--warning {
+    color: var(--color-warning-dark);
+}
+
+.metric-value--danger {
+    color: var(--color-danger-dark);
+}
+
+.metric-description {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--color-text-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Font Size Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.public-layout .text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.public-layout .text-base {
+    font-size: var(--font-size-base);
+}
+
+.public-layout .text-md {
+    font-size: var(--font-size-md);
+}
+
+.public-layout .text-lg {
+    font-size: var(--font-size-lg);
+}
+
+.public-layout .text-xl {
+    font-size: var(--font-size-xl);
+}
+
+.public-layout .text-2xl {
+    font-size: var(--font-size-2xl);
+}
+
+.public-layout .text-3xl {
+    font-size: var(--font-size-3xl);
+}
+
+.public-layout .text-4xl {
+    font-size: var(--font-size-4xl);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Text Colour Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .text-primary {
+    color: var(--color-primary);
+}
+
+.public-layout .text-secondary {
+    color: var(--color-secondary-dark);
+}
+
+.public-layout .text-navy {
+    color: var(--color-navy);
+}
+
+.public-layout .text-muted {
+    color: var(--color-text-muted);
+}
+
+.public-layout .text-white {
+    color: var(--color-white);
+}
+
+.public-layout .text-success {
+    color: var(--color-success-dark);
+}
+
+.public-layout .text-warning {
+    color: var(--color-warning-dark);
+}
+
+.public-layout .text-danger {
+    color: var(--color-danger-dark);
+}
+
+.public-layout .text-info {
+    color: var(--color-info);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Font Weight Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .font-light {
+    font-weight: 300;
+}
+
+.public-layout .font-normal {
+    font-weight: 400;
+}
+
+.public-layout .font-medium {
+    font-weight: 500;
+}
+
+.public-layout .font-semibold {
+    font-weight: 600;
+}
+
+.public-layout .font-bold {
+    font-weight: 700;
+}
+
+.public-layout .font-extrabold {
+    font-weight: 800;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Text Alignment Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .text-left {
+    text-align: left;
+}
+
+.public-layout .text-center {
+    text-align: center;
+}
+
+.public-layout .text-right {
+    text-align: right;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Text Transformation Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .text-uppercase {
+    text-transform: uppercase;
+}
+
+.public-layout .text-lowercase {
+    text-transform: lowercase;
+}
+
+.public-layout .text-capitalize {
+    text-transform: capitalize;
+}
+
+.public-layout .text-italic {
+    font-style: italic;
+}
+
+.public-layout .text-underline {
+    text-decoration: underline;
+}
+
+.public-layout .text-nowrap {
+    white-space: nowrap;
+}
+
+.public-layout .text-break {
+    overflow-wrap: anywhere;
+}
+
+.public-layout .text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.public-layout .text-clamp-2 {
+    display: -webkit-box;
+
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.public-layout .text-clamp-3 {
+    display: -webkit-box;
+
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Line Height Utilities
+|--------------------------------------------------------------------------
+*/
+
+.public-layout .leading-tight {
+    line-height: var(--line-height-tight);
+}
+
+.public-layout .leading-normal {
+    line-height: var(--line-height-normal);
+}
+
+.public-layout .leading-relaxed {
+    line-height: var(--line-height-relaxed);
+}
+
+.public-layout .leading-loose {
+    line-height: var(--line-height-loose);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Accessibility
+|--------------------------------------------------------------------------
+*/
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+.public-layout ::selection {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Tablet Typography
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1024px) {
+
+    .public-layout .hero-title {
+        font-size: clamp(
+            2.75rem,
+            5vw,
+            3.75rem
+        );
+    }
+
+    .public-layout .hero-description {
+        font-size: 1.0625rem;
+    }
+
+    .public-layout .section-heading {
+        margin-bottom: 36px;
+    }
+
+    .public-layout .section-title {
+        font-size: clamp(
+            1.875rem,
+            3.5vw,
+            2.75rem
+        );
+    }
+
+    .public-layout .solution-card-title {
+        font-size: 1.1875rem;
+    }
+
+    .public-layout .cta-title {
+        font-size: clamp(
+            2rem,
+            4vw,
+            3rem
+        );
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Typography
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 767px) {
+
+    .public-layout .hero-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+    }
+
+    .public-layout .hero-title {
+        font-size: clamp(
+            2.25rem,
+            8vw,
+            3.25rem
+        );
+
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+    }
+
+    .public-layout .hero-description {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .public-layout .hero-button-text {
+        font-size: 0.875rem;
+    }
+
+    .public-layout .section-title {
+        font-size: clamp(
+            1.875rem,
+            6vw,
+            2.5rem
+        );
+    }
+
+    .public-layout .section-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+    }
+
+    .public-layout .section-description {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .public-layout .section-heading {
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .public-layout .brand-name {
+        font-size: 1.5rem;
+    }
+
+    .public-layout .brand-tagline {
+        font-size: 0.625rem;
+    }
+
+    .public-layout .solution-card-title {
+        font-size: 1.1875rem;
+    }
+
+    .public-layout .solution-card-description {
+        font-size: 0.9375rem;
+    }
+
+    .public-layout .step-title {
+        font-size: 1.125rem;
+    }
+
+    .public-layout .feature-title,
+    .public-layout .benefit-title {
+        font-size: 1.0625rem;
+    }
+
+    .public-layout .faq-question {
+        font-size: 1rem;
+    }
+
+    .public-layout .cta-title {
+        font-size: clamp(
+            1.875rem,
+            6vw,
+            2.5rem
+        );
+    }
+
+    .public-layout .cta-description {
+        font-size: 1rem;
+    }
+
+    .public-layout .footer-heading {
+        margin-bottom: 16px;
+    }
+
+    .public-layout .testimonial-quote {
+        font-size: 1rem;
+    }
+
+    .metric-value {
+        font-size: 1.75rem;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Small Mobile Devices
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 374px) {
+
+    .public-layout .hero-title {
+        font-size: 2rem;
+    }
+
+    .public-layout .hero-description {
+        font-size: 0.9375rem;
+    }
+
+    .public-layout .section-title {
+        font-size: 1.75rem;
+    }
+
+    .public-layout .brand-name {
+        font-size: 1.375rem;
+    }
+
+    .public-layout .brand-tagline {
+        font-size: 0.5625rem;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Reduced Motion Accessibility
+|--------------------------------------------------------------------------
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .public-layout a,
+    .public-layout button,
+    .public-layout .nav-link,
+    .public-layout .footer-link,
+    .public-layout .solution-card-link {
+        transition: none;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Print Typography
+|--------------------------------------------------------------------------
+*/
+
+@media print {
+
+    .public-layout {
+        color: #000000;
+        font-size: 12pt;
+    }
+
+    .public-layout h1,
+    .public-layout h2,
+    .public-layout h3,
+    .public-layout h4,
+    .public-layout h5,
+    .public-layout h6 {
+        color: #000000;
+        break-after: avoid;
+    }
+
+    .public-layout p {
+        orphans: 3;
+        widows: 3;
+    }
+
+    .public-layout a {
+        color: #000000;
+        text-decoration: underline;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| End of Skybod Care Pass Typography System
+|--------------------------------------------------------------------------
+*/
